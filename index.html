@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="Apne video ke liye YouTube title, description aur tags banayein.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Viral — YouTube Creator</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Viral home">
+        <span class="brand-mark">V</span>
+        <span>viral<span class="brand-dot">.</span></span>
+      </a>
+      <button class="button button-quiet install-button" id="install-button" type="button" hidden>Install app</button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="status-dot"></span> YOUTUBE CREATOR STUDIO</div>
+        <h1>Video se banao<br><span class="text-gradient">next-level metadata.</span></h1>
+        <p>Apna video upload karo. AI usse samajhkar title, description aur searchable tags bana dega.</p>
+      </section>
+
+      <section class="workspace" aria-label="Video metadata generator">
+        <form id="creator-form">
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div><h2>Apna video add karo</h2><p>MP4, MOV ya WebM · 14 MB tak</p></div>
+          </div>
+
+          <label class="upload-zone" id="upload-zone" for="video-file">
+            <input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span class="upload-copy"><strong id="upload-title">Video yahan drop karo</strong><span id="upload-subtitle">ya browse karke file chuno</span></span>
+            <span class="file-limit">MAX 14 MB</span>
+          </label>
+          <video id="video-preview" class="video-preview" controls playsinline hidden></video>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Video ka topic <span class="optional">(optional)</span></span>
+              <input id="topic" type="text" maxlength="160" placeholder="Jaise: 5 minute mein perfect chai">
+            </label>
+            <label class="field">
+              <span>Output language</span>
+              <select id="language">
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="English">English</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Extra details <span class="optional">(optional)</span></span>
+            <textarea id="details" rows="2" maxlength="500" placeholder="Audience, channel style, important keywords..."></textarea>
+          </label>
+
+          <details class="settings">
+            <summary><span>API key settings</span><span class="optional">Key nahi hai?</span></summary>
+            <p>Gemini API key chahiye. Key sirf is tab ke session mein rakhi jaati hai aur seedhe Google ko bheji jaati hai.</p>
+            <label class="field">
+              <span>Gemini API key</span>
+              <input id="api-key" type="password" autocomplete="off" placeholder="AIza...">
+            </label>
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio se API key lein ↗</a>
+          </details>
+
+          <button class="button button-primary generate-button" id="generate-button" type="submit">
+            <span id="generate-label">✦ &nbsp; Mere video ke liye likho</span>
+            <span class="spinner" id="spinner" hidden></span>
+          </button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="privacy-note">Video analysis ke liye Google Gemini ko bheja jaata hai. Is app mein video ya API key save nahi hoti.</p>
+        </form>
+
+        <section class="results" id="results" aria-live="polite" hidden>
+          <div class="section-heading">
+            <span class="step-number step-complete">02</span>
+            <div><h2>Tumhara YouTube pack</h2><p>Copy karo aur YouTube Studio mein paste karo.</p></div>
+          </div>
+          <article class="result-card">
+            <div class="result-label"><span>BEST TITLE</span><button class="copy-button" data-copy="title" type="button">Copy</button></div>
+            <h3 id="result-title"></h3>
+          </article>
+          <div class="alternatives" id="alternatives-wrap" hidden>
+            <div class="result-label"><span>MORE TITLE IDEAS</span></div>
+            <div id="result-alternatives"></div>
+          </div>
+          <article class="result-card">
+            <div class="result-label"><span>DESCRIPTION</span><button class="copy-button" data-copy="description" type="button">Copy</button></div>
+            <p id="result-description"></p>
+          </article>
+          <article class="result-card">
+            <div class="result-label"><span>TAGS</span><button class="copy-button" data-copy="tags" type="button">Copy</button></div>
+            <div class="tag-list" id="result-tags"></div>
+          </article>
+          <article class="result-card">
+            <div class="result-label"><span>HASHTAGS</span><button class="copy-button" data-copy="hashtags" type="button">Copy</button></div>
+            <p class="hashtags" id="result-hashtags"></p>
+          </article>
+        </section>
+      </section>
+      <footer>Banaya creators ke liye. <span>✦</span></footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

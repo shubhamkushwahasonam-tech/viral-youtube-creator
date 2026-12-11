@@ -1,0 +1,17 @@
+{
+  "name": "Viral — YouTube Creator",
+  "short_name": "Viral",
+  "description": "Generate YouTube titles, descriptions and tags from your video.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
