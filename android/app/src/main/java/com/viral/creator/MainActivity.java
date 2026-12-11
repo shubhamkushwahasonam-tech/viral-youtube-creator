@@ -13,7 +13,7 @@ import android.webkit.WebViewClient;
 
 public final class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
-    private static final String APP_HOST = "shubhamkushwahasonam-tech.github.io";
+    private static final String APP_HOST = "viral-youtube-creator.pages.dev";
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
@@ -62,7 +62,7 @@ public final class MainActivity extends Activity {
             }
         });
         setContentView(webView);
-        webView.loadUrl("https://shubhamkushwahasonam-tech.github.io/viral-youtube-creator/");
+        webView.loadUrl("https://viral-youtube-creator.pages.dev/");
     }
 
     @Override

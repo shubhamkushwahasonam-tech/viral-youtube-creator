@@ -1,0 +1,8 @@
+{
+  "name": "viral-youtube-creator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test functions/api/generate.test.js"
+  }
+}

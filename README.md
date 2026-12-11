@@ -1,26 +1,31 @@
 # Viral — YouTube Creator
 
-A mobile-friendly installable web app that analyzes a short video with Google Gemini and drafts YouTube titles, a description, tags, and hashtags.
+Viral is a mobile-friendly installable app that analyzes a short video and creates Hindi and English YouTube SEO titles, descriptions, tags, keywords, hashtags, and alternate titles. The Gemini model call is made by a Cloudflare Pages Function; the browser never receives the Gemini API key.
 
-## Run locally
+## Deploy the app and secure API
 
-Serve this directory over HTTP (for example, `python3 -m http.server 8000`) and open `http://localhost:8000`.
+1. Create a Cloudflare Pages project named `viral-youtube-creator` with `main` as its production branch. The deploy workflow publishes the site at `https://viral-youtube-creator.pages.dev/`.
+2. Add GitHub Actions repository secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token needs permission to deploy Cloudflare Pages/Workers scripts for the account.
+3. In **Cloudflare Dashboard → Workers & Pages → viral-youtube-creator → Settings → Variables and Secrets**, add `GEMINI_API_KEY` as an encrypted secret. Never put this value in HTML, JavaScript, GitHub Pages files, or a committed configuration file.
+4. Push to `main` or run **Deploy app and Gemini backend to Cloudflare Pages** from GitHub Actions.
 
-## Generate metadata
+The Pages Function uses `gemini-3.5-flash-lite`, accepts same-origin POSTs only, limits uploads to 14 MB, applies the per-IP Cloudflare rate limiter configured in `wrangler.toml`, and returns stable error codes for quota, invalid-key, model, timeout, and video-processing failures. The video is sent to Google Gemini for analysis and is not stored by this app.
 
-Choose a video up to 14 MB, optionally add a topic and creator notes, and provide a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). The key is held in the current browser session and sent directly to Google's Gemini API. The app does not save videos or keys on its own server. Video analysis requires an internet connection.
+## Local use and tests
+
+Serve `public/` over HTTP to preview the UI. The `/api/generate` endpoint requires Cloudflare Pages Functions and the `GEMINI_API_KEY` and `RATE_LIMIT` bindings; configure those in a Cloudflare Pages development environment to test generation.
+
+Run the backend unit tests with:
+
+```sh
+npm test
+```
 
 ## Install on a phone
 
-Deploy the app to an HTTPS origin, then open its URL in the phone's browser:
+Once deployed, open `https://viral-youtube-creator.pages.dev/` on the phone:
 
 - **Android / Vivo:** Open in Chrome and choose **Install app** or **Add to Home screen**.
 - **iPhone:** Open in Safari, tap **Share**, then **Add to Home Screen**.
 
-The static site is deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
-
-## Android APK
-
-The `android` directory contains a small Android WebView app that opens the hosted creator. Pushing Android changes builds a debug APK and publishes it as a GitHub Release. The APK is unsigned for Play Store distribution; Android may ask you to allow installs from your browser.
-
-The latest APK is available from the repository's [latest release](https://github.com/shubhamkushwahasonam-tech/viral-youtube-creator/releases/latest).
+The Android WebView wrapper and APK release workflow are in `android/` and `.github/workflows/android-apk.yml`. After the Cloudflare Pages site is deployed, run **Build and publish Android APK** manually from GitHub Actions to create an APK for sideloading. APKs are unsigned debug builds, not Play Store distribution.

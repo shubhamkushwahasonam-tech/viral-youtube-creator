@@ -1,4 +1,4 @@
-const CACHE = "viral-app-v1";
+const CACHE = "viral-app-v2";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

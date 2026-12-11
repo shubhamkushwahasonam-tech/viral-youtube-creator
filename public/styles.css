@@ -140,14 +140,6 @@ h1 {
 .field input:focus, .field select:focus, .field textarea:focus { border-color: #9fcf52; }
 .field input::placeholder, .field textarea::placeholder { color: #676873; }
 .optional { color: #7d7d87; font-size: 10px; font-weight: 400; }
-.settings { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-.settings summary { display: flex; justify-content: space-between; cursor: pointer; list-style: none; color: #d3d2da; font-size: 11px; font-weight: 600; }
-.settings summary::-webkit-details-marker { display: none; }
-.settings summary::after { content: "+"; color: var(--accent); font-size: 15px; }
-.settings[open] summary::after { content: "−"; }
-.settings p { color: var(--muted); font-size: 10px; line-height: 1.6; }
-.settings .field { margin-top: 11px; }
-.settings a { display: inline-block; margin-top: 9px; color: var(--accent); font-size: 10px; text-decoration: none; }
 .button { border: 0; cursor: pointer; font-weight: 700; }
 .button-quiet { padding: 9px 13px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: #f4f3f6; font-size: 11px; }
 .button-primary {
@@ -169,6 +161,9 @@ h1 {
 .privacy-note { margin: 3px 0 0; color: #777782; text-align: center; font-size: 9px; line-height: 1.5; }
 .results { min-width: 0; padding-left: 26px; border-left: 1px solid var(--line); }
 .results[hidden] { display: none; }
+.language-tabs { display: flex; gap: 5px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #101116; }
+.language-tab { flex: 1; min-height: 34px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 600; }
+.language-tab.active { background: #c6ff6a; color: #15170f; }
 .step-complete { background: #c6ff6a; color: #15170f; }
 .result-card { margin-top: 13px; padding: 14px; border: 1px solid #ffffff0d; border-radius: 10px; background: #10111675; }
 .result-label { display: flex; align-items: center; justify-content: space-between; color: #8d8d98; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
@@ -192,7 +187,7 @@ footer span { color: var(--accent); }
   .intro { margin-bottom: 28px; }
   .intro p { max-width: 340px; font-size: 13px; }
   h1 { letter-spacing: -2px; }
-  .workspace { grid-template-columns: 1fr; gap: 23px; padding: 19px 16px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 23px; padding: 19px 16px; }
   .results { padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .field-grid { grid-template-columns: 1fr 1fr; }
 }
