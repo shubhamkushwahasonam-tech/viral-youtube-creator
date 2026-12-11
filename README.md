@@ -18,3 +18,9 @@ Deploy the app to an HTTPS origin, then open its URL in the phone's browser:
 - **iPhone:** Open in Safari, tap **Share**, then **Add to Home Screen**.
 
 The static site is deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
+
+## Android APK
+
+The `android` directory contains a small Android WebView app that opens the hosted creator. Pushing Android changes builds a debug APK and publishes it as a GitHub Release. The APK is unsigned for Play Store distribution; Android may ask you to allow installs from your browser.
+
+The latest APK is available from the repository's [latest release](https://github.com/shubhamkushwahasonam-tech/viral-youtube-creator/releases/latest).
