@@ -90,7 +90,7 @@ test("sends video and server key to the requested Gemini model and returns bilin
     env: makeEnv()
   });
   assert.equal(response.status, 200);
-  assert.match(upstreamRequest.url, /models\/gemini-3\.5-flash-lite:generateContent$/);
+  assert.match(upstreamRequest.url, /models\/gemini-3\.5-flash:generateContent$/);
   assert.equal(upstreamRequest.options.headers["x-goog-api-key"], "server-only-test-key");
   assert.equal(new URL(upstreamRequest.url).search, "");
   assert.equal(upstreamRequest.body.contents[0].parts[1].inline_data.data, video);

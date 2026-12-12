@@ -1,4 +1,4 @@
-const MODEL = "gemini-3.5-flash-lite";
+const MODEL = "gemini-3.5-flash";
 const MAX_VIDEO_BYTES = 14 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 19 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set([
